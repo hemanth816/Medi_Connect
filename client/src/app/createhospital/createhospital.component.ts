@@ -27,7 +27,6 @@ export class CreatehospitalComponent implements OnInit {
  
   constructor(
     private itemFb: FormBuilder,
-    private router: Router,
     private equimentForm: FormBuilder,
     private httpService: HttpService
   ) {}

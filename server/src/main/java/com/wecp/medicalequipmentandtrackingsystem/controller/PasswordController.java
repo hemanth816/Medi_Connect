@@ -3,7 +3,6 @@ package com.wecp.medicalequipmentandtrackingsystem.controller;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,16 +20,20 @@ import com.wecp.medicalequipmentandtrackingsystem.service.UserService;
 @RequestMapping("/api")
 public class PasswordController {
 
-    @Autowired
     private OtpService otpService;
 
-    @Autowired
     private EmailService emailService;
 
-    @Autowired
     private UserService userService;
+    
 
-  @PostMapping("/send-otp")
+    public PasswordController(OtpService otpService, EmailService emailService, UserService userService) {
+            this.otpService = otpService;
+            this.emailService = emailService;
+            this.userService = userService;
+        }
+
+    @PostMapping("/send-otp")
     public ResponseEntity<Map<String, String>> sendOtp(@RequestBody OtpRequest request) {
 
         String normalizedEmail = request.getEmail().trim().toLowerCase();

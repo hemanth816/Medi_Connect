@@ -126,5 +126,4 @@ public class HospitalController {
     public ResponseEntity<Integer> getAllEquipments() {
         return new ResponseEntity<>(equipmentService.getAllEquipments(), HttpStatus.OK);
     }
-
 }

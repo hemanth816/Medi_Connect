@@ -18,12 +18,19 @@ import java.util.List;
 public class UserService implements UserDetailsService {
 
   
-    @Autowired
-    private OtpService otpService;
-    @Autowired
-    public UserRepository userRepository;
-    @Autowired
-    public PasswordEncoder passwordEncoder;
+  
+    private final OtpService otpService;
+
+    public final UserRepository userRepository;
+ 
+    public final PasswordEncoder passwordEncoder;
+    public UserService(OtpService otpService, UserRepository userRepository, PasswordEncoder passwordEncoder) {
+      this.otpService = otpService;
+      this.userRepository = userRepository;
+      this.passwordEncoder = passwordEncoder;
+    }
+
+  
     public User createUser(User user) 
     {
          String username=user.getUsername();
@@ -42,13 +49,11 @@ public class UserService implements UserDetailsService {
          {
           throw new UserAlreadyExists("Email already exists");
          }
-            User u=new User();
-            u.setUsername(username);
-            u.setEmail(email);
-            u.setPassword(passwordEncoder.encode(user.getPassword()));
-            u.setRole(role.toUpperCase());
-            return userRepository.save(u);
+            user.setPassword(passwordEncoder.encode(user.getPassword()));
+            user.setRole(role.toUpperCase());
+            return userRepository.save(user);
     }
+
     public User getUserByUsername(String username)
     {
       
@@ -61,6 +66,7 @@ public class UserService implements UserDetailsService {
         throw new ResourceNotFoundException("Username not found");
       }
     }
+
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
     
@@ -78,6 +84,7 @@ public class UserService implements UserDetailsService {
       String normalizedEmail = email.trim().toLowerCase();
       return userRepository.findByEmail(normalizedEmail) != null;
     }
+
     public void resetPassword(String email, String otp, String newPassword) {
 
         String normalizedEmail = email.trim().toLowerCase();
@@ -92,6 +99,7 @@ public class UserService implements UserDetailsService {
         userRepository.save(user);
         otpService.clearOtp(normalizedEmail);
     }
+
     public List<User> getAllUsers() {
       return userRepository.findAll();
     }
